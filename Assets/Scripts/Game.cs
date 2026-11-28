@@ -48,7 +48,7 @@ public class Game : MonoBehaviour
         
         scoreText.text = "Puntos: " + score;
         
-        if(!player.isAlive)
+        if(player == null || !player.isAlive)
         {
             deathText.gameObject.SetActive(true);
             exitButton.gameObject.SetActive(true);

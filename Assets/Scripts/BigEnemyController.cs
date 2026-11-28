@@ -151,7 +151,6 @@ public class BigEnemyController : MonoBehaviour
         // Movemos la nave con MRU
         // PENDIENTE DE OPTIMIZAR
         angle += levelProgression.oscilationSpeed * Time.deltaTime;
-        Debug.Log(angle);
         centre += new Vector3(0.0f, currentDirection*levelProgression.bigSpeed * Time.deltaTime, 0.0f);
         transform.position = centre + new Vector3(0.5f * Mathf.Sin(angle), 0.0f, 0.0f);
     }
