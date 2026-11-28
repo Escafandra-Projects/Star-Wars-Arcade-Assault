@@ -1,2 +1,31 @@
-# Auto detect text files and perform LF normalization
+# Normalize line endings for text files on checkout.
 * text=auto
+
+# Unity assets are YAML. Treat them as text with LF endings so diffs and the
+# Unity smart merge tool (unityyamlmerge) work, and never as something to
+# line-ending-convert as binary.
+*.cs      text diff=csharp
+*.shader  text
+*.cginc   text
+*.unity   merge=unityyamlmerge eol=lf
+*.prefab  merge=unityyamlmerge eol=lf
+*.asset   merge=unityyamlmerge eol=lf
+*.meta    merge=unityyamlmerge eol=lf
+*.mat     merge=unityyamlmerge eol=lf
+*.anim    merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+
+# Binary assets: never touch their contents.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.psd   binary
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.ttf   binary
+*.otf   binary
+*.fbx   binary
+*.unitypackage binary
