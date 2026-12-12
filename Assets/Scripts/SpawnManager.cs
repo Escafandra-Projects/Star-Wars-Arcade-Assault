@@ -90,7 +90,7 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player.isAlive && canSpawn && player.allowMovement)
+        if (player != null && player.isAlive && canSpawn && player.allowMovement)
         {
             // Cosas antes de la oleada
             UpdateLevelStats();
@@ -136,7 +136,9 @@ public class SpawnManager : MonoBehaviour
 
         if (levelProgression.numEnemysPerWave <= 3)
         {
-            levelProgression.numEnemysPerWave = numEnemysPerWave + levelProgression.level / 15;
+            // Capped at 3: spawnIndex has room for 3 and the uniqueness
+            // check below only handles 2 or 3.
+            levelProgression.numEnemysPerWave = Mathf.Min(3, numEnemysPerWave + levelProgression.level / 15);
         }
 
         levelProgression.smallFireCooldown = smallFireCooldown - 0.01f * levelProgression.level;
@@ -181,7 +183,7 @@ public class SpawnManager : MonoBehaviour
                 float prob = Random.Range(0.0f, 1.0f);
 
                 Transform spawnPos = spawnPositions[spawnIndex[j]];
-                if (player.isAlive)
+                if (player != null && player.isAlive)
                 {
                     if (prob < smallEnemyProb)
                     {
